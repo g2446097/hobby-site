@@ -1,0 +1,167 @@
+body {
+  background-color: beige;
+  color: maroon;
+  font-family: "Yu Gothic", sans-serif;
+}
+
+/* テーブル */
+table {
+  border-collapse: collapse;
+  border: solid 1px maroon;
+  width: 100%;
+  background-color: white;
+}
+th, td {
+  border: solid 1px maroon;
+  padding: 0.5em;
+}
+
+/* 詳細表示切替 */
+#detail {
+  display: none;
+}
+body.-showdetail #master {
+  display: none;
+}
+body.-showdetail #detail {
+  display: block;
+}
+
+/* ソートマーク */
+th {
+  cursor: pointer;
+  position: relative;
+  padding-right: 1.2em;
+}
+th::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5em);
+  right: 0.1em;
+}
+th[data-sort-order="asc"]::after {
+  content: "▲";
+}
+th[data-sort-order="desc"]::after {
+  content: "▼";
+}
+
+/* ハイライト */
+mark {
+  background-color: yellow;
+}
+
+/* グラフ領域 */
+.stats {
+  border: solid 1px maroon;
+  background-color: white;
+  height: 250px;
+}
+.stats > .graph {
+  height: 230px;
+  position: relative;
+}
+.stats > .graph > .bar {
+  position: absolute;
+  bottom: 60px;
+  width: 10px;
+  background-color: maroon;
+}
+.stats > .graph > .bar > .label {
+  position: absolute;
+  left: 16px;
+  bottom: -20px;
+  transform-origin: 0 0;
+  rotate: 45deg;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* グラフ選択ボタン */
+.stats > .selector {
+  border-top: solid 1px maroon;
+  margin: 0;
+  padding: 0;
+  height: 20px;
+  line-height: 20px;
+  list-style: none;
+  display: flex;
+}
+.stats > .selector > li {
+  text-align: center;
+  cursor: pointer;
+  flex-grow: 1;
+}
+.stats > .selector > li + li {
+  border-left: solid 1px maroon;
+}
+.stats > .selector > li:hover,
+.stats > .selector > li.-selected {
+  background-color: maroon;
+  color: white;
+}
+
+th, td {
+  &[data-sp-display="none"] {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  table {
+    width: 100%;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    padding: 0.5em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 0.5em;
+  }
+  th, td {
+    &[data-sp-display="none"] {
+      display: none;
+    }
+    td {
+    border: none;
+    &[data-sp-display="primary"] {
+      font-size: 1.2em;
+      font-weight: bold;
+      flex-basis: 100%;
+    }
+    &[data-sp-display="secondary"] {
+      padding: 0 0.8em;
+      border-radius: 0.5lh;
+    }
+  }
+  }
+}
+#detail {
+  dl {
+    border-top: solid 1px maroon;
+    padding-top: 0.7em;
+    padding-bottom: 0.7em;
+    margin: 0;
+    &:last-child {
+      border-bottom:  solid 1px maroon;
+    }
+  }
+  dt {
+    margin-bottom: 0.2em;
+    font-weight: bold;
+  }
+  dd {
+    margin: 0;
+    font-size: 1.2em;
+  }
+  button {
+    margin-top: 1em;
+    border: none;
+    width: 100%;
+    color: white;
+    background-color: maroon;
+    line-height: 2.5;
+    border-radius: 0.5lh;
+  }
+}
